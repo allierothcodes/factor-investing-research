@@ -59,6 +59,7 @@ def run(directory=Path("data"),output=Path("local_outputs"),current=False,allow_
     pd.DataFrame(regime).to_csv(output/"market_conditions.csv",index=False,float_format="%.10g")
     (output/"provenance.json").write_text(json.dumps({"source_hashes":hashes,"primary_observations":len(df),"first":str(df.index[0]),"last":str(df.index[-1]),"evaluation_months":len(market)},indent=2)+"\n")
     plot(primary,summary,output)
+    plot_inference(pd.DataFrame(boot),output)
     return primary,summary,pd.DataFrame(boot)
 
 def plot(runs,summary,output):
@@ -88,6 +89,20 @@ def plot(runs,summary,output):
     ax.set(xlabel="One-way allocation cost (bps)",ylabel="Annualized Sharpe",title="Transaction-cost sensitivity")
     ax.legend(fontsize=8,ncol=2)
     fig.savefig(output/"cost_sensitivity.png",dpi=170);plt.close(fig)
+
+def plot_inference(inference,output):
+    with plt.rc_context({"svg.fonttype":"none","font.family":"DejaVu Sans","font.size":10}):
+        b=inference[inference.block==12]
+        fig,ax=plt.subplots(figsize=(8.2,3.5),layout="constrained")
+        for i,(_,r) in enumerate(b.iterrows()):
+            ax.errorbar(r.delta,i,xerr=[[r.delta-r.family_lo],[r.family_hi-r.delta]],fmt="o",
+                        color=["#167d83","#d59b38","#a84951"][i],capsize=5,lw=2)
+        ax.axvline(0,ls="--",color="#526071",lw=1)
+        ax.set_yticks(range(3),b.strategy);ax.invert_yaxis()
+        ax.set(xlabel="Annualized Sharpe difference vs equal weight",title="Estimated advantage and family-adjusted 95% intervals")
+        ax.grid(axis="x",alpha=.25);ax.spines[["top","right","left"]].set_visible(False)
+        fig.savefig(output/"sharpe-comparison.svg",metadata={"Date":None})
+        plt.close(fig)
 
 def main():
     p=argparse.ArgumentParser()
