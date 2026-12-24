@@ -1,0 +1,61 @@
+{
+  "source_months": 1182,
+  "evaluation_months": 360,
+  "strategies": {
+    "Market": {
+      "annual_turnover": 0.0,
+      "max_kkt_transfer_violation": 0.0,
+      "cumulative": 21.376089405276648,
+      "cagr": 0.10915644289272919,
+      "volatility": 0.15696328913335672,
+      "sharpe": 0.5950254995630492,
+      "sortino": 0.8719005034559763,
+      "max_drawdown": 0.5039438244018954,
+      "calmar": 0.21660438645573493
+    },
+    "Equal weight": {
+      "annual_turnover": 0.060132273641126985,
+      "max_kkt_transfer_violation": 0.0,
+      "cumulative": 23.63490925431922,
+      "cagr": 0.11271779173068586,
+      "volatility": 0.17642924932016035,
+      "sharpe": 0.5663329071234902,
+      "sortino": 0.8337079085668799,
+      "max_drawdown": 0.5413170676658509,
+      "calmar": 0.20822877840656842
+    },
+    "Inverse volatility": {
+      "annual_turnover": 0.06549162457353035,
+      "max_kkt_transfer_violation": 0.0,
+      "cumulative": 24.983166899166697,
+      "cagr": 0.11469589750252118,
+      "volatility": 0.17119915827493964,
+      "sharpe": 0.5888278630737642,
+      "sortino": 0.8671214244073251,
+      "max_drawdown": 0.5361165980878867,
+      "calmar": 0.213938344590702
+    },
+    "Minimum variance": {
+      "annual_turnover": 0.25057622383497646,
+      "max_kkt_transfer_violation": 4.14658969790857e-09,
+      "cumulative": 26.081619847499006,
+      "cagr": 0.11623547645834553,
+      "volatility": 0.15585512070445479,
+      "sharpe": 0.6399644892688121,
+      "sortino": 0.9386875835916485,
+      "max_drawdown": 0.5226117410134662,
+      "calmar": 0.2224126772064818
+    },
+    "Mean variance": {
+      "annual_turnover": 0.4869001972240521,
+      "max_kkt_transfer_violation": 3.2771625795013914e-09,
+      "cumulative": 24.329472919540542,
+      "cagr": 0.11374954192084652,
+      "volatility": 0.1668469264859274,
+      "sharpe": 0.5948242191787853,
+      "sortino": 0.8718788720152283,
+      "max_drawdown": 0.5557032000472654,
+      "calmar": 0.20469477575650374
+    }
+  }
+}
