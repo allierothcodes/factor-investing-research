@@ -1,0 +1,11 @@
+regime,strategy,months,mean_monthly_net
+negative_market,Market,124,-0.03938951613
+negative_market,Equal weight,124,-0.04173834197
+negative_market,Inverse volatility,124,-0.04042140768
+negative_market,Minimum variance,124,-0.03678064134
+negative_market,Mean variance,124,-0.03895014501
+nonnegative_market,Market,236,0.03550381356
+nonnegative_market,Equal weight,236,0.03757106621
+nonnegative_market,Inverse volatility,236,0.03699002268
+nonnegative_market,Minimum variance,236,0.03493234946
+nonnegative_market,Mean variance,236,0.03601509653
