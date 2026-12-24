@@ -21,3 +21,4 @@ jobs:
       - run: factor-research
       - run: python -m factorlab.verify
       - run: python -c "import pandas as p, numpy as n; a=p.read_csv('local_outputs/performance.csv'); b=p.read_csv('results/performance.csv'); a=a[a.scenario!='current_vintage'].reset_index(drop=True); b=b[b.scenario!='current_vintage'].reset_index(drop=True); p.testing.assert_frame_equal(a,b,check_exact=False,atol=2e-5,rtol=2e-5)"
+      - run: python -c "import pandas as p; p.testing.assert_frame_equal(p.read_csv('local_outputs/inference.csv'),p.read_csv('results/inference.csv'),check_exact=False,atol=2e-5,rtol=2e-5)"
