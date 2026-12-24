@@ -1,0 +1,12 @@
+{
+  "source_hashes": {
+    "ftp_202412_6_Portfolios_2x3_CSV.zip": "273199d12f4688643bd20d6884e14ac723cf206e4da6659d94ae27b9dc3f1689",
+    "ftp_202412_F-F_Research_Data_Factors_CSV.zip": "fc9e41cc3b66c62fa8f565a01fb4c8c0d7962c777303c46b8ab7102190b98ea2",
+    "ftp_6_Portfolios_2x3_CSV.zip": "9b2df595953a45509158ce7f3d5efbf0a652024f55bf0c3e7e0974e24cf1d088",
+    "ftp_F-F_Research_Data_Factors_CSV.zip": "f1a8f8fbe751f733e5d4382744cbf0732160a288f10af8aba400867d8fa029ba"
+  },
+  "primary_observations": 1182,
+  "first": "1926-07",
+  "last": "2024-12",
+  "evaluation_months": 360
+}
