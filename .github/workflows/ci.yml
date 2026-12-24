@@ -1,0 +1,23 @@
+name: Research CI
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-research.txt -e '.[test]'
+      - run: python -m pytest -q
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-research.txt -e .
+      - run: factor-research
+      - run: python -m factorlab.verify
+      - run: python -c "import pandas as p, numpy as n; a=p.read_csv('local_outputs/performance.csv'); b=p.read_csv('results/performance.csv'); a=a[a.scenario!='current_vintage'].reset_index(drop=True); b=b[b.scenario!='current_vintage'].reset_index(drop=True); p.testing.assert_frame_equal(a,b,check_exact=False,atol=2e-5,rtol=2e-5)"
