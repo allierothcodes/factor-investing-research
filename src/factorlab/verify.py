@@ -101,6 +101,37 @@ def verify(directory=Path("data"), output=Path("local_outputs")):
         # Same independent compound check on gross performance.
         assert abs(math.prod(1+r for r in gross_returns)-1-statistics(x.gross,rf)["cumulative"])<1e-9
         audit["strategies"][s]={"annual_turnover":st.mean(turnovers)*12,"max_kkt_transfer_violation":kkt_gap,**calculated}
+    # Independent reconstruction of the primary bootstrap via sums and sums of squares.
+    # Same deterministic block-start stream; use direct loop assembly, not metrics.py.
+    base=simulate(df,"Equal weight",cfg).net.to_numpy()
+    rf=df.RF.loc[cfg.start:cfg.end].to_numpy()
+    n=len(base)
+    inference=pd.read_csv(output/"inference.csv") if (output/"inference.csv").exists() else None
+    audit["bootstrap_primary"]={}
+    for name in STRATEGIES[2:]:
+        alt=simulate(df,name,cfg).net.to_numpy()
+        rng=np.random.default_rng(20261224)
+        offsets=rng.integers(0,n,size=(5000,math.ceil(n/12)))
+        deltas=[]
+        for starts in offsets:
+            ids=[(int(start)+j)%n for start in starts for j in range(12)][:n]
+            def ratio(e):
+                z=e[ids]
+                total=float(z.sum())
+                variance=(float(z@z)-total**2/n)/(n-1)
+                return math.sqrt(12)*total/n/math.sqrt(variance)
+            deltas.append(ratio(alt-rf)-ratio(base-rf))
+        ordered=sorted(deltas)
+        def quantile(q):
+            index=(len(ordered)-1)*q
+            left=int(index)
+            frac=index-left
+            return ordered[left]*(1-frac)+ordered[min(left+1,len(ordered)-1)]*frac
+        bounds=[quantile(q) for q in (.025,.975,.025/3,1-.025/3)]
+        audit["bootstrap_primary"][name]=dict(zip(("lo","hi","family_lo","family_hi"),bounds))
+        if inference is not None:
+            row=inference[(inference.strategy==name)&(inference.block==12)].iloc[0]
+            np.testing.assert_allclose(row[["lo","hi","family_lo","family_hi"]].to_numpy(float),bounds,atol=1e-9,rtol=0)
     output.mkdir(parents=True,exist_ok=True)
     (output/"verification.json").write_text(json.dumps(audit,indent=2)+"\n")
     print("Independent raw-series, holdings, gross/net, KKT and financial metric checks passed.")
