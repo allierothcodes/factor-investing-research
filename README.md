@@ -24,7 +24,7 @@ Minimum variance attained the best historical Sharpe, but its paired, family-adj
 
 ## Reproduce
 
-Python 3.12 recommended (exact numerical environment in requirements-research.txt). No paid API or credentials.
+Python 3.12 recommended (exact numerical environment in requirements-research.txt). The pinned historical experiment was also reproduced on macOS using Python 3.13.7 on December 29, 2026. No paid API or credentials.
 
 ```bash
 python3 -m venv .venv
@@ -40,6 +40,8 @@ factor-research --current-vintage
 ```
 
 The primary archive is hash-pinned; a mismatch stops execution. A changed current vintage is not an exact replication even if it is truncated to the same period. Outputs are in local_outputs/ (ignored): cumulative wealth, drawdowns, allocations, cost sensitivity plots, and precise aggregate tables. Committed results summarize the original execution (including CIZ comparison). No source returns shipped. Notebook: notebooks/research.ipynb; install `.[notebook]` to execute interactively, run from repo root or notebooks directory.
+
+The macOS reproduction passed all 11 tests and the independent raw-series, holdings, optimization and financial-metric audit. All 150 archived-vintage performance rows, nine inference rows and ten market-condition rows matched the committed reference within the CI tolerance (absolute and relative tolerance 2e-5); both historical input checksums matched and the complete notebook executed. The optional current-vintage comparison was not rerun and remains labeled as the original snapshot.
 
 ## Design and verification
 
@@ -63,4 +65,12 @@ figures/       original aggregate visualization
 
 ## Research ethics
 
-This is methodological research, not financial advice. Published academic stock portfolios are not tradable products; revisions and unavailable real-time history limit inference. No live trades, proprietary data or brokerage connections. Public access to French Data Library does not establish permission to redistribute inputs; users acquire source files directly. See data-and-limitations. AI-assisted coding, research design, documentation and verification were used; human review and publication approval are pending. No claims of prospective trading profitability.
+This is methodological research, not financial advice. Published academic stock portfolios are not tradable products; revisions and unavailable real-time history limit inference. No live trades, proprietary data or brokerage connections. The [French Data Library usage policy](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) allows academic-style research summaries and figures, not redistribution of source data. Users acquire source files directly; raw inputs and derived monthly series stay local. See [data-and-limitations](docs/data-and-limitations.md). AI-assisted coding, research design, documentation and verification were used. No claims of prospective trading profitability.
+
+## Copyright & usage
+
+Copyright © 2026 Allie Roth. All rights reserved in original material to the extent those rights are held.
+
+This repository is prepared for professional portfolio and technical evaluation purposes. No open-source software license is granted. Except as permitted by applicable law, GitHub's Terms of Service, or applicable third-party licenses, reproduction, redistribution, modification and commercial use of the original software and documentation require prior written permission.
+
+Third-party software and data remain subject to their respective licenses and terms. This notice does not claim exclusive rights in Fama–French or CRSP source data, or AI-generated material. Source data are not distributed or relicensed; the published aggregate findings and original charts are presented as methodological research with attribution.

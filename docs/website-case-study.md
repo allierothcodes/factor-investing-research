@@ -2,7 +2,7 @@
 
 **Title:** Factor Investing & Portfolio Construction  
 **Category:** Quantitative Research (use closest existing research category if the taxonomy differs)  
-**Status:** Development complete — private; pending final local verification and publication approval  
+**Status:** Development complete — owner local verification passed; pending explicit publication approval  
 **Year:** 2026  
 **Cover:** figures/sharpe-comparison.svg — original research visualization of Sharpe differences and uncertainty  
 **Technology tags:** Python, NumPy, pandas, SciPy, Matplotlib, Jupyter, GitHub Actions, Quantitative Finance, Portfolio Optimization, Statistical Inference
@@ -28,4 +28,4 @@ Built a modular Python research package for source acquisition and validation, c
 ### Limitations
 The study uses reconstructed academic portfolios rather than directly investable securities. Modeled costs reflect reallocations between portfolio sleeves and do not include the full costs of underlying securities trading. Historical revisions and unavailable real-time vintage information limit claims about prospective performance. This research is methodological and educational, not an investment recommendation.
 
-AI-assisted development and verification were used; final human validation and publication approval remain pending.
+AI-assisted development and verification were used. The frozen historical experiment was independently reproduced on the owner's Mac; publication remains subject to explicit owner approval.
